@@ -1,5 +1,6 @@
 # PyUnit
 
+![CI](https://github.com/xatang/PyUnit/actions/workflows/ci.yml/badge.svg)
 ![Docker Build](https://github.com/xatang/PyUnit/actions/workflows/docker-build.yml/badge.svg)
 ![Docker Pulls](https://img.shields.io/docker/pulls/xatang/pyunit)
 ![Docker Image Size](https://img.shields.io/docker/image-size/xatang/pyunit/latest)
@@ -488,4 +489,35 @@ PyUnit/
 - **GitHub Actions** - CI/CD automation
 - **Docker Buildx** - Multi-platform image builds
 - **SQLite** - Embedded database
+
+## 🧪 Testing & Releases
+
+### Running Tests Locally
+
+Run the syntax, config validation, and unit test suite with Python's standard library (no extra dependencies required):
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+To verify the Angular production build locally:
+
+```bash
+cd web
+npm ci
+npm run build:prod
+```
+
+### Creating a Release
+
+1. Update the version in both `main.py` (`version="..."`) and `web/package.json` (`"version": "..."`), then merge via Pull Request into `main`.
+2. Tag the release and push the tag:
+
+```bash
+git tag v2.0.4
+git push origin v2.0.4
+```
+
+Pushing a `v*.*.*` tag automatically runs `.github/workflows/release.yml`, verifies that the tag matches `main.py` and `web/package.json`, runs tests, builds the frontend, generates `pyunit-<version>.tar.gz` + `SHA256SUMS.txt`, and publishes a GitHub Release with auto-generated release notes.
+
 
