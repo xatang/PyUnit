@@ -28,7 +28,7 @@
     "@angular/core": "^20.3.0",
     "@angular/forms": "^20.3.0",
     "@angular/platform-browser": "^20.3.0",
-    "@angular/router": "^20.3.0",
+    "@angular/router": "^22.3.3",
     "bootstrap": "^5.3.8",
     "bootstrap-icons": "^1.13.1",
     "highcharts": "^12.4.0",
