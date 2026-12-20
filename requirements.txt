@@ -19,7 +19,7 @@ aiofiles==24.1.0
 aiohttp==3.12.15
 aiohappyeyeballs==2.6.1
 aiosignal==1.4.0
-anyio==4.10.0
+anyio==4.16.0
 
 # HTTP client
 requests==2.32.5
